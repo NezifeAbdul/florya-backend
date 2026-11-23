@@ -97,7 +97,7 @@ public class Program
 		builder.Services.AddScoped<IBasketService, BasketService>();
 		builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
 		builder.Services.AddControllers();
-		ServiceCollectionExtensions.AddValidatorsFromAssembly(builder.Services, typeof(CreateBlogCategoryValidator).Assembly, ServiceLifetime.Scoped, (Func<AssemblyScanResult, bool>)null, false);
+		builder.Services.AddValidatorsFromAssembly(typeof(CreateBlogCategoryValidator).Assembly);
 		FluentValidationMvcExtensions.AddFluentValidationAutoValidation(builder.Services, (Action<FluentValidationAutoValidationConfiguration>)null);
 		FluentValidationMvcExtensions.AddFluentValidationClientsideAdapters(builder.Services, (Action<FluentValidationClientModelValidatorProvider>)null);
 		builder.Services.AddEndpointsApiExplorer();

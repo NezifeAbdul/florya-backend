@@ -60,23 +60,15 @@ public class AppDbContext : IdentityDbContext<AppUser>
 			.OnDelete((DeleteBehavior)1);
 	}
 
-	public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default(CancellationToken))
+	public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
 	{
-		IEnumerable<EntityEntry<BaseEntity>> entries = ((DbContext)this).ChangeTracker.Entries<BaseEntity>();
-		foreach (EntityEntry<BaseEntity> entry in entries)
+		foreach (var entry in ChangeTracker.Entries<BaseEntity>())
 		{
-			if ((int)((EntityEntry)entry).State == 3)
+			if (entry.State == EntityState.Modified)
 			{
 				entry.Entity.UpdatedAt = DateTime.UtcNow;
 			}
 		}
-		return await _003C_003En__0(cancellationToken);
-	}
-
-	[CompilerGenerated]
-	[DebuggerHidden]
-	private Task<int> _003C_003En__0(CancellationToken cancellationToken = default(CancellationToken))
-	{
-		return ((DbContext)this).SaveChangesAsync(cancellationToken);
+		return await base.SaveChangesAsync(cancellationToken);
 	}
 }
