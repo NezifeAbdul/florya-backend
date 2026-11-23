@@ -11,7 +11,10 @@
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
   <PropertyGroup />
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Florya.Domain\Florya.Domain.csproj" />
+    <ProjectReference Include="..\..\Core\Florya.Application\Florya.Application.csproj" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="Florya.Application">
       <HintPath>../../florya-dlls/Florya.Application.dll</HintPath>
@@ -21,5 +24,9 @@
     </Reference>
     <Reference Include="Microsoft.IdentityModel.Tokens" />
     <Reference Include="System.IdentityModel.Tokens.Jwt" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.9" />
+    <PackageReference Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.3.14" />
   </ItemGroup>
 </Project>

@@ -50,7 +50,7 @@ public class AppDbContext : IdentityDbContext<AppUser>
 
 	protected override void OnModelCreating(ModelBuilder builder)
 	{
-		((IdentityDbContext<AppUser, IdentityRole, string, IdentityUserClaim<string>, IdentityUserRole<string>, IdentityUserLogin<string>, IdentityRoleClaim<string>, IdentityUserToken<string>, IdentityUserPasskey<string>>)(object)this).OnModelCreating(builder);
+		base.OnModelCreating(builder);
 		builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly, (Func<Type, bool>)null);
 		builder.Entity<Basket>().HasIndex((Expression<Func<Basket, object>>)((Basket b) => b.AppUserId)).IsUnique(true);
 		builder.Entity<BasketItem>().Property<decimal>((Expression<Func<BasketItem, decimal>>)((BasketItem b) => b.UnitPrice)).HasPrecision(18, 2);

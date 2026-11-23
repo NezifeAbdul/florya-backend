@@ -11,11 +11,18 @@
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
   <PropertyGroup />
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\Florya.Domain\Florya.Domain.csproj" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="FluentValidation" />
     <Reference Include="Florya.Domain">
       <HintPath>../../florya-dlls/Florya.Domain.dll</HintPath>
     </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Features" Version="5.0.17" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.9" />
   </ItemGroup>
 </Project>

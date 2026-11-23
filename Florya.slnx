@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Core/">
+    <Project Path="src/Core/Florya.Application/Florya.Application.csproj" />
+    <Project Path="src/Core/Florya.Domain/Florya.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/Florya.Infrastructure/Florya.Infrastructure.csproj" />
+    <Project Path="src/Infrastructure/Florya.Persistence/Florya.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="src/Presentation/Florya.WebApi/Florya.WebApi.csproj" />
+  </Folder>
+</Solution>

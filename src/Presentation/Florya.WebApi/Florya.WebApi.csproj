@@ -11,7 +11,11 @@
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
   <PropertyGroup />
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Florya.Application\Florya.Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Florya.Infrastructure\Florya.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Florya.Persistence\Florya.Persistence.csproj" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="Microsoft.OpenApi" />
     <Reference Include="Swashbuckle.AspNetCore.SwaggerGen" />
@@ -37,5 +41,16 @@
     <Reference Include="Swashbuckle.AspNetCore.SwaggerUI" />
     <Reference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <Reference Include="Microsoft.IdentityModel.Tokens" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.9" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 </Project>
