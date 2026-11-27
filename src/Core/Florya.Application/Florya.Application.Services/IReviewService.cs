@@ -12,5 +12,5 @@ public interface IReviewService
 
 	Task<ReviewDto> CreateAsync(string userId, CreateReviewDto dto);
 
-	Task DeleteAsync(int reviewId, string userId);
+	Task DeleteAsync(int reviewId, string userId, bool isAdmin = false);
 }

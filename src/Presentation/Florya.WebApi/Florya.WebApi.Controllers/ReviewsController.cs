@@ -66,7 +66,8 @@ public class ReviewsController : ControllerBase
 		string userId = User.FindFirstValue("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier");
 		try
 		{
-			await _reviewService.DeleteAsync(id, userId);
+			bool isAdmin = User.IsInRole("Admin");
+			await _reviewService.DeleteAsync(id, userId, isAdmin);
 			return NoContent();
 		}
 		catch (KeyNotFoundException ex)

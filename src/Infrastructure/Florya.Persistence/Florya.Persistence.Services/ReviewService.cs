@@ -59,10 +59,10 @@ public class ReviewService : IReviewService
 		return MapToDto(await EntityFrameworkQueryableExtensions.FirstAsync<Review>((IQueryable<Review>)EntityFrameworkQueryableExtensions.Include<Review, AppUser>((IQueryable<Review>)((DbContext)_context).Set<Review>(), (Expression<Func<Review, AppUser>>)((Review r) => r.AppUser)), (Expression<Func<Review, bool>>)((Review r) => r.Id == review.Id), default(CancellationToken)));
 	}
 
-	public async Task DeleteAsync(int reviewId, string userId)
+	public async Task DeleteAsync(int reviewId, string userId, bool isAdmin = false)
 	{
 		Review review = (await ((DbContext)_context).Set<Review>().FindAsync(new object[1] { reviewId })) ?? throw new KeyNotFoundException("Rəy tapılmadı.");
-		if (review.AppUserId != userId)
+		if (review.AppUserId != userId && !isAdmin)
 		{
 			throw new UnauthorizedAccessException("Bu rəyi silmək icazəniz yoxdur.");
 		}
